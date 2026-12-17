@@ -6,13 +6,16 @@ public class GameManager : MonoBehaviour
     // readable for evryone (get) but settable is private (private set)
     public static GameManager Instance { get; private set; }
 
+
     private int totalScore = 0;
+    public int nTotalScore => totalScore;
 
     private bool isGameWin = false;
     private bool isGameOver = false;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
+    private void Awake()
     {
         if (Instance != null && Instance != this)
         {
@@ -31,6 +34,8 @@ public class GameManager : MonoBehaviour
     {
         totalScore += score;
         Debug.Log("Current score: " + totalScore);
+
+        GameEvents.scoreChange(totalScore);
     }
     /*
     public void WinGame()

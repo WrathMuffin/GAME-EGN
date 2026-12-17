@@ -36,7 +36,7 @@ public class ScenesManager : MonoBehaviour
     public void ShowTimeElapsed()
     {
         currentTime += Time.deltaTime;
-        Debug.Log("Time elapsed: " + currentTime.ToString("F2"));
+        Debug.Log("Time elapsed: " + currentTime.ToString("F2"));  //round deci to 2 place
     }
 
     public void RestartGame()

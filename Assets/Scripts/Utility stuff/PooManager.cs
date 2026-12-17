@@ -6,23 +6,24 @@ public class PooManager : MonoBehaviour
     public static PooManager Instance { get; private set; }
 
     public GameObject poolPrefab;
+
     public  int poolSize = 67;
 
     private List<GameObject> poolObjets = new List<GameObject>();
 
     private void Awake()
     {
-
+    
         if (Instance != null && Instance != this)
         {
             // destroy if theres multiple instance of gamemanagers
             Destroy(gameObject);
             return;
         }
-
+    
         // this object is the Instance now
         Instance = this;
-
+    
         DontDestroyOnLoad(gameObject); // THE CLASSIC
     }
 

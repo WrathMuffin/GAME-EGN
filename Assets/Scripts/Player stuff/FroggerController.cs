@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static PlayerStateMachine;
 
 public class FroggerController : MonoBehaviour
 {
@@ -17,15 +18,38 @@ public class FroggerController : MonoBehaviour
 
     private float timer;
 
+
+    private PlayerStateMachine stateMachine;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
         //anime = GetComponent<Animator>();
         currentHp = hp;
+
+        stateMachine = new PlayerStateMachine();
+        stateMachine.ChangeState(new MovingState(HandleMove));
     }
 
     // Update is called once per frame
     protected virtual void Update()
+    {
+        stateMachine.UpdateState();
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ScenesManager.Instance.RestartGame();
+        }
+
+        if (Input.GetKey(KeyCode.E))
+        {
+            ScenesManager.Instance.ShowTimeElapsed();
+        }
+    }
+
+
+    private void HandleMove()
     {
         timer += Time.deltaTime;
 
@@ -54,16 +78,6 @@ public class FroggerController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.D))
             {
                 TryLeap(Vector3.right);
-            }
-
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                ScenesManager.Instance.RestartGame();
-            }
-
-            if (Input.GetKey(KeyCode.E))
-            {
-                ScenesManager.Instance.ShowTimeElapsed();
             }
         }
     }
@@ -128,7 +142,7 @@ public class FroggerController : MonoBehaviour
             currentHp = 0.0f;
             Debug.Log("You dead");
 
-            transform.localScale = new Vector3(1.0f, 0.1f, 1.0f);
+            Dead();
         }
     }
 
@@ -138,5 +152,11 @@ public class FroggerController : MonoBehaviour
         {
             Hit();
         }
+    }
+
+
+    public void Dead()
+    {
+        stateMachine.ChangeState(new DeadState(gameObject));
     }
 }

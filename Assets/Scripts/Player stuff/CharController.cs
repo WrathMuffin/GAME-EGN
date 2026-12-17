@@ -1,4 +1,5 @@
 using UnityEngine;
+using static PlayerStateMachine;
 
 public class CharController : MonoBehaviour
 {
@@ -11,15 +12,36 @@ public class CharController : MonoBehaviour
     private bool isGrounded;
     //private Rigidbody rb;
 
+    private PlayerStateMachine stateMachine;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         charCon = GetComponent<CharacterController>();
         //rb = GetComponent<Rigidbody>();
+
+        stateMachine = new PlayerStateMachine();
+        stateMachine.ChangeState(new MovingState(HandleMove));
     }
 
     // Update is called once per frame
     void Update()
+    {
+        stateMachine.UpdateState();
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ScenesManager.Instance.RestartGame();
+        }
+
+        if (Input.GetKey(KeyCode.E))
+        {
+            ScenesManager.Instance.ShowTimeElapsed();
+        }
+    }
+
+
+    private void HandleMove()
     {
         float x = Input.GetAxis("Horizontal");
         float y = Input.GetAxis("Vertical");
@@ -43,9 +65,15 @@ public class CharController : MonoBehaviour
         charCon.Move(playerVel * Time.deltaTime);
     }
 
+
+    public void Dead()
+    {
+        stateMachine.ChangeState(new DeadState(gameObject));
+    }
+
     //public void Respawn()
     //{
-        //transform.position = respawnPoint.position;
-        //transform.rotation = respawnPoint.rotation;
+    //transform.position = respawnPoint.position;
+    //transform.rotation = respawnPoint.rotation;
     //}
 }
