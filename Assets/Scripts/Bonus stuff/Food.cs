@@ -3,6 +3,7 @@ using UnityEngine;
 public abstract class Food : MonoBehaviour, IBonusItems
 {
     [SerializeField] protected int bonusScore;
+    [SerializeField] protected float spawnDuration;
     [SerializeField] protected float despawnTime;
     //[SerializeField] protected float spawnTime;
 
@@ -29,6 +30,12 @@ public abstract class Food : MonoBehaviour, IBonusItems
     protected virtual void Behavior()
     {
         Debug.Log("A fine addition to my camp bag");
+        // do somth, idk prob a particle efect
+    }
+
+    public float GetSpawnDuration()
+    {
+        return spawnDuration;
     }
 
     public int GetBonusScore()
@@ -40,6 +47,8 @@ public abstract class Food : MonoBehaviour, IBonusItems
     {
         if (other.CompareTag("Player"))
         {
+            Behavior();
+
             GameManager.Instance.AddScore(GetBonusScore());
             //Destroy(gameObject);
 

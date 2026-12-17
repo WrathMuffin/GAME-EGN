@@ -1603,7 +1603,7 @@ Transform:
   m_GameObject: {fileID: 90997212}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 0, z: -25}
+  m_LocalPosition: {x: 2, y: 0, z: -26}
   m_LocalScale: {x: 1, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10382,6 +10382,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6573130760447759258, guid: bc2e1345ae82f0140ac4e6b5d0805d09, type: 3}
   m_PrefabInstance: {fileID: 929339842}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &962809810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 962809811}
+  - component: {fileID: 962809812}
+  m_Layer: 0
+  m_Name: Pool Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &962809811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962809810}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398968332}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &962809812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962809810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82fcace58fc77214a9ad6936c7df7625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PooManager
+  poolPrefab: {fileID: 1798318216535768532, guid: 0d490e4e95024d840a1441c11a2706f3, type: 3}
+  poolSize: 67
 --- !u!1001 &966883314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14490,6 +14536,8 @@ Transform:
   m_Children:
   - {fileID: 480555045}
   - {fileID: 2120984972}
+  - {fileID: 962809811}
+  - {fileID: 2086631863}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1405473602
@@ -21976,6 +22024,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 193355652553978705, guid: 4d65e960fcd046645bbb5ec544a158a9, type: 3}
   m_PrefabInstance: {fileID: 2072650137}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2086631862
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2086631863}
+  - component: {fileID: 2086631864}
+  m_Layer: 0
+  m_Name: Scene Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2086631863
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2086631862}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398968332}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2086631864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2086631862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caa83b3773064c44b91c05e3b51dbb98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenesManager
 --- !u!1 &2090022789
 GameObject:
   m_ObjectHideFlags: 0
@@ -22575,11 +22667,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d80e33f61b7d7f43abab922e2d8e132, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodFactory
-  foodPrefabs:
-  - {fileID: 3482013909927772894, guid: 0d490e4e95024d840a1441c11a2706f3, type: 3}
-  - {fileID: 3482013909927772894, guid: 0d490e4e95024d840a1441c11a2706f3, type: 3}
-  - {fileID: 3482013909927772894, guid: 0d490e4e95024d840a1441c11a2706f3, type: 3}
-  - {fileID: -1248265222892405027, guid: b76099c71bad9e1429a1679dab511c13, type: 3}
   gridSize: {x: 4, y: 4}
   planeToGrid: {fileID: 299929073}
   spawnHeight: 5

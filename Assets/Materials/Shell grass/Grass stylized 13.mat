@@ -133,7 +133,7 @@ Material:
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _Shell_ID: 13
-    - _Shell_amount: 15
+    - _Shell_amount: 10
     - _Shell_color_strength: 1
     - _Shell_offset: 1.5
     - _Smoothness: 0.5

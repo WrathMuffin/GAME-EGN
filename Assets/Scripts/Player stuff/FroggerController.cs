@@ -8,27 +8,20 @@ public class FroggerController : MonoBehaviour
     [SerializeField] protected float leapSpeed = 10.0f;
     [SerializeField] protected float hp = 10f;
 
-    [SerializeField] protected GameObject bodyPrefab, newBody;
-
     [SerializeField] private LayerMask blockerLayer;
 
     //private Animator anime;
-    protected bool isLeaping = false, isLeft = false, isRight = false;
+    protected bool isLeaping = false;
 
     private float currentHp;
 
-    private Transform currPos;
-    private float rotAngle;
-
     private float timer;
-    [SerializeField] private float duration = 0.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
         //anime = GetComponent<Animator>();
         currentHp = hp;
-        currPos = transform;
     }
 
     // Update is called once per frame
@@ -43,15 +36,24 @@ public class FroggerController : MonoBehaviour
 
         if (currentHp > -10)
         {
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                TryLeap(Vector3.forward);
+            }
 
             if (Input.GetKeyDown(KeyCode.A))
             {
-                rotAngle += -90.0f;
+                TryLeap(Vector3.left);
+            }
+
+            if (Input.GetKeyDown(KeyCode.S))
+            {
+                TryLeap(Vector3.back);
             }
 
             if (Input.GetKeyDown(KeyCode.D))
             {
-                rotAngle += 90.0f;
+                TryLeap(Vector3.right);
             }
 
             if (Input.GetKeyDown(KeyCode.R))
@@ -64,24 +66,6 @@ public class FroggerController : MonoBehaviour
                 ScenesManager.Instance.ShowTimeElapsed();
             }
         }
-
-
-
-        if (timer >= duration)
-        {
-            transform.rotation = Quaternion.Euler(0, rotAngle, 0);
-            transform.position += transform.forward * leapDist;
-
-            if (transform != currPos)
-            {
-                newBody.transform.position = currPos.position;
-                newBody.transform.rotation = currPos.rotation;
-            }
-
-            timer = 0f;
-        }
-
-        currPos = transform;
     }
 
     protected virtual void Rotation(Vector3 dir)
@@ -154,15 +138,5 @@ public class FroggerController : MonoBehaviour
         {
             Hit();
         }
-
-        if (other.CompareTag("Food"))
-        {
-            GrowBody();
-        }
-    }
-
-    public void GrowBody()
-    {
-        newBody = Instantiate(bodyPrefab, currPos, currPos);
     }
 }

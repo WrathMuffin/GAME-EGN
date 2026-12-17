@@ -184,14 +184,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9027588889463892021, guid: 09760166ede1443499c1920b47202170, type: 3}
-      propertyPath: trail
-      value: 
-      objectReference: {fileID: 3867036121690934383}
-    - target: {fileID: 9027588889463892021, guid: 09760166ede1443499c1920b47202170, type: 3}
-      propertyPath: obstacle
-      value: 
-      objectReference: {fileID: -3695283528196998269, guid: dd62e0a54829cb34399341724c6bc444, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
