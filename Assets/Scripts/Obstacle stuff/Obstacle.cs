@@ -23,7 +23,7 @@ public class Obstacle : MonoBehaviour
 
     protected virtual void Behaviour()
     {
-        speed *= 2;
+        speed *= 5.0f;
 
         Debug.Log("Ouchie!");
     }
@@ -32,13 +32,6 @@ public class Obstacle : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            FroggerController player = other.GetComponent<FroggerController>();
-
-            if (player != null)
-            {
-                player.Hit();
-            }
-
             Behaviour();
         }
     }

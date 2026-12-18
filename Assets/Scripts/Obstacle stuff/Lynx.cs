@@ -4,8 +4,6 @@ public class Lynx : Obstacle
 {
     protected override void Start()
     {
-        base.Start();
-
         speed = Random.Range(10f, 20f);
     }
 
@@ -17,6 +15,10 @@ public class Lynx : Obstacle
     protected override void Behaviour()
     {
         base.Behaviour();
-        Debug.Log("You hear a Lynx growled");
+
+        speed *= -1.0f;
+        GetComponent<BoxCollider>().enabled = false;
+
+        Debug.Log("HISS!!!");
     }
 }

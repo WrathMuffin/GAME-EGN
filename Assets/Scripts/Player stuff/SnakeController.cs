@@ -39,6 +39,8 @@ public class SnakeController : MonoBehaviour
     {
         //anime = GetComponent<Animator>();
         currentHp = hp;
+        GameEvents.updateHP(currentHp);
+
         rotAngle = transform.eulerAngles.y;
 
 
@@ -62,11 +64,26 @@ public class SnakeController : MonoBehaviour
         }
     }
 
+    protected virtual void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Animals"))
+        {
+            Hit();
+        }
+
+        if (other.CompareTag("Food"))
+        {
+            GrowBody();
+        }
+    }
+
+
+
     private void HandleMove()
     {
         timer += Time.deltaTime;
 
-        if (isLeaping || currentHp <= 0)
+        if (/*isLeaping || */currentHp <= 0.0f)
         {
             return;
         }
@@ -85,13 +102,13 @@ public class SnakeController : MonoBehaviour
             }
         }
 
-        transform.rotation = Quaternion.Euler(0, rotAngle, 0);
+        transform.rotation = Quaternion.Euler(0.0f, rotAngle, 0.0f);
 
         if (timer >= duration)
         {
             TryLeap(transform.forward);
 
-            timer = 0f;
+            timer = 0.0f;
         }
     }
 
@@ -201,34 +218,6 @@ public class SnakeController : MonoBehaviour
         }
     }
 
-    public void Hit()
-    {
-        currentHp -= 1.0f;
-
-        Debug.Log("Ouch! HP is now " + currentHp);
-
-        if (currentHp <= 0.0f)
-        {
-            currentHp = 0.0f;
-            Debug.Log("You dead");
-
-            Dead();
-        }
-    }
-
-    protected virtual void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Animals"))
-        {
-            Hit();
-        }
-
-        if (other.CompareTag("Food"))
-        {
-            GrowBody();
-        }
-    }
-
     public void GrowBody()
     {
         //newBody = Instantiate(bodyPrefab, currPos, currPos);
@@ -258,6 +247,23 @@ public class SnakeController : MonoBehaviour
 
         bodySegments.Add(newBody.transform);
     }
+
+    public void Hit()
+    {
+        currentHp -= 1.0f;
+        GameEvents.updateHP(currentHp);
+        Debug.Log("Ouch! HP is now " + currentHp);
+
+        if (currentHp <= 0.0f)
+        {
+            currentHp = 0.0f;
+            GameEvents.updateHP(currentHp);
+            Debug.Log("You dead");
+
+            Dead();
+        }
+    }
+
 
     public void Dead()
     {

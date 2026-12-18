@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static PlayerStateMachine;
@@ -27,6 +28,7 @@ public class FroggerController : MonoBehaviour
     {
         //anime = GetComponent<Animator>();
         currentHp = hp;
+        GameEvents.updateHP(currentHp);
 
         stateMachine = new PlayerStateMachine();
         stateMachine.ChangeState(new MovingState(HandleMove));
@@ -48,6 +50,15 @@ public class FroggerController : MonoBehaviour
         }
     }
 
+    protected virtual void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Animals"))
+        {
+            Hit();
+        }
+    }
+
+
 
     private void HandleMove()
     {
@@ -58,7 +69,7 @@ public class FroggerController : MonoBehaviour
             return;
         }
 
-        if (currentHp > -10)
+        if (currentHp > 0.0f)
         {
             if (Input.GetKeyDown(KeyCode.W))
             {
@@ -134,23 +145,16 @@ public class FroggerController : MonoBehaviour
     public void Hit()
     {
         currentHp -= 1.0f;
-
+        GameEvents.updateHP(currentHp);
         Debug.Log("Ouch! HP is now " + currentHp);
 
         if (currentHp <= 0.0f)
         {
             currentHp = 0.0f;
+            GameEvents.updateHP(currentHp);
             Debug.Log("You dead");
 
             Dead();
-        }
-    }
-
-    protected virtual void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Animals"))
-        {
-            Hit();
         }
     }
 

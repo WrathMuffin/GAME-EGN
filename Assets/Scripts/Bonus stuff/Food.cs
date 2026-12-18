@@ -1,4 +1,5 @@
 using UnityEngine;
+//using DG.Tweening;
 
 public abstract class Food : MonoBehaviour, IBonusItems
 {
@@ -31,6 +32,15 @@ public abstract class Food : MonoBehaviour, IBonusItems
     {
         Debug.Log("A fine addition to my camp bag");
         // do somth, idk prob a particle efect
+
+        /*
+        transform.DOScale(Vector3.zero, 0.25f)
+     .SetEase(Ease.InBack)
+     .OnComplete(() =>
+     {
+         // reutn object pool here
+     });
+         */
     }
 
     public float GetSpawnDuration()

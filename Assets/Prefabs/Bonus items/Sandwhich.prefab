@@ -540,6 +540,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sandwich
   bonusScore: 15
+  spawnDuration: 1
   despawnTime: 3
 --- !u!1 &5046474488356618630
 GameObject:

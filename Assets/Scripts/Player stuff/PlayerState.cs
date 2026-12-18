@@ -75,6 +75,8 @@ public class PlayerStateMachine
 
             player.transform.localScale = new Vector3(scale.x, scale.y * 0.1f, scale.z);
 
+            // be red for all materrials
+
             Renderer[] renderers = player.GetComponentsInChildren<Renderer>(true);
 
             foreach (Renderer renderer in renderers)

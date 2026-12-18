@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
 
 
     private int totalScore = 0;
-    public int nTotalScore => totalScore;
+    private bool isScoreDirty = true;
 
     private bool isGameWin = false;
     private bool isGameOver = false;
@@ -30,12 +30,21 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject); // THE CLASSIC
     }
 
+    private void Update()
+    {
+        if (isScoreDirty)
+        {
+            GameEvents.scoreChange(totalScore);
+            isScoreDirty = false;
+        }
+    }
+
     public void AddScore(int score)
     {
         totalScore += score;
-        Debug.Log("Current score: " + totalScore);
+        isScoreDirty = true;
 
-        GameEvents.scoreChange(totalScore);
+        Debug.Log("Current score: " + totalScore);
     }
     /*
     public void WinGame()

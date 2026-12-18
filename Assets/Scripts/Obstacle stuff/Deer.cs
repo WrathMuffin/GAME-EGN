@@ -4,8 +4,6 @@ public class Deer : Obstacle
 {
     protected override void Start()
     {
-        base.Start();
-
         speed = Random.Range(5f, 10f);
     }
 
@@ -16,7 +14,11 @@ public class Deer : Obstacle
 
     protected override void Behaviour()
     {
-        base.Behaviour();
+        speed *= 0.0f;
+        transform.Rotate(0.0f, 0.0f, 90.0f);
+
+        GetComponent<BoxCollider>().enabled = false;
+
         Debug.Log("Oh deer!");
     }
 }
